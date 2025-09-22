@@ -1,6 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { io } from "socket.io-client";
 
+// FIND and CHANGE these lines:
+// const API_URL = `http://${window.location.hostname}:3002`; // OLD
+const API_URL = `/api`; // NEW - Nginx will handle the rest!
+
+// And this one for the socket connection:
+// const socket = io(`http://${window.location.hostname}:3002`); // OLD
+// const socket = io(); // NEW - It will connect to the same host that serves the page.
+
 // --- STYLES ---
 const GlobalStyles = () => (
   <style>{`

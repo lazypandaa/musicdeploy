@@ -120,6 +120,16 @@ app.delete('/api/favorites/:trackId', auth, async (req, res) => {
   } catch (error) { res.status(500).json({ message: 'Error removing favorite' }); }
 });
 
+// --- Health Check Route ---
+app.get('/api/health', (req, res) => {
+  res.status(200).json({ 
+    status: 'OK', 
+    timestamp: new Date().toISOString(),
+    service: 'iPlay Backend',
+    version: '1.0.0'
+  });
+});
+
 // --- Socket.io Real-time Logic ---
 io.on('connection', (socket) => {
   console.log('A user connected:', socket.id);
@@ -151,7 +161,7 @@ io.on('connection', (socket) => {
 
 
 // --- Start Server ---
-server.listen(PORT, '0.0.0.0', () => { // Also bind to all interfaces
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`Server is running on http://0.0.0.0:${PORT}`);
 });
 
